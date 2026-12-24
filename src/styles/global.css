@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --creme-base: #f8efe2;
+  --creme-soft: #f1e2ce;
+  --creme-paper: #fff9f0;
+  --crimson: #9e1b32;
+  --crimson-bright: #b4233c;
+  --maroon: #4e0e1e;
+  --maroon-deep: #3b0a16;
+  --rose-border: #d9bdb7;
+  --dusty-rose: #c45b6b;
+  --antique-gold: #c49a6c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(158, 27, 50, 0.2), transparent 48%),
+    radial-gradient(ellipse at 90% 100%, rgba(158, 27, 50, 0.18), transparent 46%),
+    radial-gradient(ellipse at 50% 100%, rgba(78, 14, 30, 0.16), transparent 48%),
+    linear-gradient(rgba(158, 27, 50, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(158, 27, 50, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(ellipse at 50% 0%, #f5dfd3 0%, var(--creme-base) 58%, #f2e4d0 100%) fixed;
+  color: var(--maroon);
+  font-family: 'Fredoka', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Subtle vintage paper grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-2%, 1.5%);
+  }
+  100% {
+    transform: translate(1.5%, -2%);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(105vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-10vh) rotate(20deg);
+  }
+}
+
+.particle {
+  position: fixed;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--crimson-bright), var(--dusty-rose));
+  opacity: 0.28;
+  animation: drift linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vintage polka-dot creme stationery card surface */
+.paper {
+  background:
+    radial-gradient(rgba(158, 27, 50, 0.13) 1.5px, transparent 1.7px) 0 0 / 20px 20px,
+    linear-gradient(180deg, #fffaf2 0%, var(--creme-base) 100%);
+  border-color: rgba(158, 27, 50, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 249, 240, 0.9),
+    0 14px 32px -12px rgba(78, 14, 30, 0.26);
+}
+
+/* Ruled creme stationery paper for reading love letters */
+.paper-ruled {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(158, 27, 50, 0.18) 28px,
+      rgba(158, 27, 50, 0.18) 29.5px,
+      transparent 29.5px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(158, 27, 50, 0.11) 35px,
+      rgba(158, 27, 50, 0.11) 36px
+    ),
+    linear-gradient(180deg, #fffbf4 0%, #f9efe0 100%);
+}
+
+/* Envelope flap triangle overlay */
+.envelope-flap {
+  clip-path: polygon(0 0, 50% 62%, 100% 0);
+}
+
+/* Subtle crimson-and-creme airmail border stripe */
+.airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--crimson) 0px,
+    var(--crimson) 10px,
+    #fff9f0 10px,
+    #fff9f0 18px,
+    #4e0e1e 18px,
+    #4e0e1e 28px,
+    #fff9f0 28px,
+    #fff9f0 36px
+  );
+}
+
+/* Crimson cardstock scrapbook backing mat */
+.scrapbook-mat {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 249, 240, 0.045) 0px,
+      rgba(255, 249, 240, 0.045) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(59, 10, 22, 0.12) 0px,
+      rgba(59, 10, 22, 0.12) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(145deg, #a81d35 0%, #8e162c 55%, #6e1022 100%);
+  border: 2px dashed rgba(250, 242, 230, 0.48);
+  box-shadow:
+    0 0 0 6px var(--crimson),
+    0 18px 40px -14px rgba(59, 10, 22, 0.42);
+}
+
+/* Stitched crimson border around inner creme scrapbook sheets */
+.stitched-creme {
+  outline: 1.5px dashed rgba(158, 27, 50, 0.34);
+  outline-offset: -8px;
+}
+
+/* Subtle crimson gingham ribbon strip for scrapbook labels */
+.crimson-ribbon {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 249, 240, 0.08) 0px,
+      rgba(255, 249, 240, 0.08) 4px,
+      transparent 4px,
+      transparent 8px
+    ),
+    var(--crimson);
+  color: var(--creme-paper);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 249, 240, 0.22),
+    inset 0 -2px 0 rgba(59, 10, 22, 0.28),
+    0 6px 14px -6px rgba(59, 10, 22, 0.42);
+}
+
+/* Washi tape strip for polaroids & scrapbook pages */
+.tape {
+  position: absolute;
+  width: 88px;
+  height: 24px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(158, 27, 50, 0.72),
+      rgba(158, 27, 50, 0.72) 6px,
+      rgba(196, 91, 107, 0.56) 6px,
+      rgba(196, 91, 107, 0.56) 12px
+    );
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 5px rgba(59, 10, 22, 0.22);
+  border-radius: 2px;
+  z-index: 3;
+}
+
+/* Creme washi tape with crimson stripes for high contrast on crimson mats */
+.tape-creme {
+  position: absolute;
+  width: 92px;
+  height: 24px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 249, 240, 0.9),
+      rgba(255, 249, 240, 0.9) 7px,
+      rgba(241, 226, 206, 0.86) 7px,
+      rgba(241, 226, 206, 0.86) 14px
+    );
+  border-top: 1px dashed rgba(158, 27, 50, 0.35);
+  border-bottom: 1px dashed rgba(158, 27, 50, 0.35);
+  transform: rotate(3deg);
+  box-shadow: 0 2px 5px rgba(59, 10, 22, 0.24);
+  border-radius: 2px;
+  z-index: 3;
+}
+
+/* Classic triangular crimson cardstock photo-mount corners */
+.photo-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--crimson);
+  opacity: 0.88;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photo-corner-tl {
+  top: 4px;
+  left: 4px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.photo-corner-tr {
+  top: 4px;
+  right: 4px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.photo-corner-bl {
+  bottom: 4px;
+  left: 4px;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.photo-corner-br {
+  bottom: 4px;
+  right: 4px;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Vintage postage-stamp scalloped badge */
+.postage-stamp {
+  background: var(--creme-paper);
+  border: 2px dotted var(--crimson);
+  box-shadow:
+    inset 0 0 0 3px var(--creme-paper),
+    inset 0 0 0 4px rgba(158, 27, 50, 0.45),
+    0 6px 16px -6px rgba(59, 10, 22, 0.3);
+}
+
+/* Polaroid print frame */
+.polaroid-frame {
+  background: linear-gradient(180deg, #fffcf6 0%, #f9efe1 100%);
+  border: 1px solid rgba(158, 27, 50, 0.24);
+  box-shadow:
+    0 14px 28px -10px rgba(59, 10, 22, 0.34),
+    0 2px 6px rgba(59, 10, 22, 0.12);
+}
+
+/* Crimson dashed thread divider */
+.stitched-divider {
+  border-top: 2px dashed rgba(158, 27, 50, 0.35);
+}
+
+/* Hide scrollbars cleanly for horizontal scrapbook carousel */
+.hscroll {
+  scrollbar-width: none;
+}
+
+.hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vintage rotating vinyl record animation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 249, 240, 0.045) 0px,
+      rgba(255, 249, 240, 0.045) 1px,
+      rgba(36, 11, 17, 0) 2px,
+      rgba(36, 11, 17, 0) 5px
+    ),
+    radial-gradient(circle at center, #4a1220 0%, #240b11 42%, #19070b 78%, #34101a 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(196, 154, 108, 0.35),
+    0 12px 28px -8px rgba(36, 11, 17, 0.55);
+}
+
+.vinyl-spin {
+  animation: vinyl-spin 5.5s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.vinyl-spin.is-playing {
+  animation-play-state: running;
+}
+
+.vinyl-sheen {
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(255, 249, 240, 0.18) 28deg,
+    transparent 58deg,
+    transparent 180deg,
+    rgba(255, 249, 240, 0.12) 208deg,
+    transparent 238deg,
+    transparent 360deg
+  );
+}
+
+.tonearm {
+  transform-origin: 78% 18%;
+  transform: rotate(-28deg);
+  transition: transform 0.65s cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+.tonearm.is-playing {
+  transform: rotate(2deg);
+}
+
+/* Custom vintage range inputs for audio scrub & volume */
+.vintage-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--crimson) 0%,
+    var(--crimson) var(--range-progress, 0%),
+    rgba(158, 27, 50, 0.2) var(--range-progress, 0%),
+    rgba(158, 27, 50, 0.2) 100%
+  );
+  cursor: pointer;
+}
+
+.vintage-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--maroon);
+  border: 2px solid var(--creme-paper);
+  box-shadow: 0 1px 4px rgba(59, 10, 22, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.vintage-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: var(--crimson);
+}
+
+.vintage-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--maroon);
+  border: 2px solid var(--creme-paper);
+  box-shadow: 0 1px 4px rgba(59, 10, 22, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.vintage-range::-moz-range-thumb:hover {
+  transform: scale(1.18);
+  background: var(--crimson);
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body::after,
+  .particle,
+  .vinyl-spin {
+    animation: none;
+  }
+  .tonearm {
+    transition: none;
+  }
+}
